@@ -1,0 +1,61 @@
+{
+  "project": "nested_test.py",
+  "timestamp": "2026-05-19T20:35:32.606041",
+  "score": 1,
+  "metrics": {
+    "files_scanned": 1,
+    "total_lines": 35,
+    "todo_count": 0,
+    "fixme_count": 0,
+    "hack_count": 0,
+    "xxx_count": 0,
+    "high_complexity_count": 0,
+    "many_params_count": 1,
+    "long_function_count": 0,
+    "many_methods_count": 0,
+    "duplicate_count": 0,
+    "global_var_count": 0
+  },
+  "details": {
+    "todo_comments": [],
+    "fixme_comments": [],
+    "hack_comments": [],
+    "xxx_comments": [],
+    "high_complexity": [],
+    "many_params": [
+      {
+        "name": "simple_function",
+        "file": "./test_project/nested_test.py",
+        "lineno": 33,
+        "end_lineno": 35,
+        "params": 6,
+        "class": null,
+        "length": 3
+      }
+    ],
+    "long_functions": [],
+    "many_methods": [],
+    "duplicates": [],
+    "global_variables": []
+  },
+  "thresholds": {
+    "todo_comments": 20,
+    "fixme_comments": 10,
+    "hack_comments": 5,
+    "xxx_comments": 10,
+    "high_complexity": 5,
+    "many_params": 5,
+    "long_function": 10,
+    "many_methods": 3,
+    "duplicate_code": 3,
+    "global_variable": 10,
+    "score": 50
+  },
+  "limits": {
+    "max_params": 5,
+    "max_function_lines": 50,
+    "max_class_methods": 20,
+    "max_complexity": 10,
+    "min_duplicate_lines": 10
+  }
+}

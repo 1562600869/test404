@@ -1,0 +1,151 @@
+{
+  "project": "test_project",
+  "timestamp": "2026-05-19T20:33:28.724511",
+  "score": 11,
+  "metrics": {
+    "files_scanned": 1,
+    "total_lines": 230,
+    "todo_count": 1,
+    "fixme_count": 1,
+    "hack_count": 1,
+    "xxx_count": 1,
+    "high_complexity_count": 1,
+    "many_params_count": 1,
+    "long_function_count": 1,
+    "many_methods_count": 1,
+    "duplicate_count": 1,
+    "global_var_count": 3
+  },
+  "details": {
+    "todo_comments": [
+      {
+        "file": "./test_project/sample_code.py",
+        "line": 5,
+        "column": 0,
+        "text": "# TODO: 需要重构这个模块"
+      }
+    ],
+    "fixme_comments": [
+      {
+        "file": "./test_project/sample_code.py",
+        "line": 6,
+        "column": 0,
+        "text": "# FIXME: 内存泄漏问题"
+      }
+    ],
+    "hack_comments": [
+      {
+        "file": "./test_project/sample_code.py",
+        "line": 7,
+        "column": 0,
+        "text": "# HACK: 临时解决方案，需要优化"
+      }
+    ],
+    "xxx_comments": [
+      {
+        "file": "./test_project/sample_code.py",
+        "line": 8,
+        "column": 0,
+        "text": "# XXX: 这段代码有问题"
+      }
+    ],
+    "high_complexity": [
+      {
+        "name": "high_complexity_function",
+        "complexity": 17,
+        "lineno": 145,
+        "end_lineno": 194,
+        "file": "./test_project/sample_code.py"
+      }
+    ],
+    "many_params": [
+      {
+        "name": "too_many_params",
+        "file": "./test_project/sample_code.py",
+        "lineno": 81,
+        "end_lineno": 83,
+        "params": 8,
+        "class": null,
+        "length": 3
+      }
+    ],
+    "long_functions": [
+      {
+        "name": "very_long_function",
+        "file": "./test_project/sample_code.py",
+        "lineno": 86,
+        "end_lineno": 142,
+        "params": 0,
+        "class": null,
+        "length": 57
+      }
+    ],
+    "many_methods": [
+      {
+        "name": "LargeClass",
+        "file": "./test_project/sample_code.py",
+        "lineno": 14,
+        "method_count": 21
+      }
+    ],
+    "duplicates": [
+      {
+        "hash": "56491129c60038dbdcb8e2f5d9d959a0",
+        "occurrences": [
+          {
+            "file": "./test_project/sample_code.py",
+            "name": "duplicate_function_a",
+            "lineno": 197,
+            "end_lineno": 208,
+            "length": 12
+          },
+          {
+            "file": "./test_project/sample_code.py",
+            "name": "duplicate_function_b",
+            "lineno": 211,
+            "end_lineno": 222,
+            "length": 12
+          }
+        ],
+        "count": 2
+      }
+    ],
+    "global_variables": [
+      {
+        "name": "GLOBAL_CONFIG",
+        "file": "./test_project/sample_code.py",
+        "lineno": 10
+      },
+      {
+        "name": "GLOBAL_CACHE",
+        "file": "./test_project/sample_code.py",
+        "lineno": 11
+      },
+      {
+        "name": "GLOBAL_CACHE",
+        "file": "./test_project/sample_code.py",
+        "lineno": 227
+      }
+    ]
+  },
+  "thresholds": {
+    "todo_comments": 20,
+    "fixme_comments": 10,
+    "hack_comments": 5,
+    "xxx_comments": 10,
+    "high_complexity": 5,
+    "many_params": 5,
+    "long_function": 10,
+    "many_methods": 3,
+    "duplicate_code": 3,
+    "global_variable": 10,
+    "score": 50
+  },
+  "limits": {
+    "max_params": 5,
+    "max_function_lines": 50,
+    "max_class_methods": 20,
+    "max_complexity": 10,
+    "min_duplicate_lines": 10
+  }
+}

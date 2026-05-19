@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技术债务报告 - nested_complex_test.py</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; color: #333; line-height: 1.6; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px; margin-bottom: 30px; }
+        h1 { font-size: 28px; margin-bottom: 10px; }
+        .subtitle { opacity: 0.9; font-size: 14px; }
+        .score-card { background: white; padding: 30px; border-radius: 10px; text-align: center; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .score-value { font-size: 72px; font-weight: bold; color: #4CAF50; }
+        .score-label { font-size: 18px; color: #666; margin-top: 10px; }
+        .score-desc { font-size: 14px; color: #888; margin-top: 5px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .card h3 { color: #333; margin-bottom: 15px; font-size: 18px; border-bottom: 2px solid #667eea; padding-bottom: 10px; }
+        .stat-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }
+        .stat-item:last-child { border-bottom: none; }
+        .stat-value { font-weight: bold; color: #667eea; }
+        .stat-value.high { color: #F44336; }
+        .chart-container { text-align: center; }
+        .chart-container h4 { margin-bottom: 15px; color: #555; }
+        .chart-empty { padding: 40px; color: #999; text-align: center; }
+        .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 15px; }
+        .legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; }
+        .legend-color { width: 12px; height: 12px; border-radius: 2px; }
+        .details { background: white; padding: 20px; border-radius: 10px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .details h3 { margin-bottom: 15px; color: #333; }
+        .detail-list { max-height: 300px; overflow-y: auto; }
+        .detail-item { padding: 10px; border-bottom: 1px solid #eee; font-size: 13px; }
+        .detail-item:hover { background: #f9f9f9; }
+        .file-path { color: #667eea; font-family: monospace; }
+        .line-num { color: #F44336; font-weight: bold; }
+        .trend-section { background: white; padding: 20px; border-radius: 10px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        footer { text-align: center; padding: 20px; color: #888; font-size: 12px; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: bold; margin-left: 5px; }
+        .badge.warning { background: #FFF3CD; color: #856404; }
+        .badge.danger { background: #F8D7DA; color: #721C24; }
+        .badge.success { background: #D4EDDA; color: #155724; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 技术债务分析报告</h1>
+            <div class="subtitle">项目: nested_complex_test.py</div>
+            <div class="subtitle">扫描时间: 2026-05-19T20:36:34.446740</div>
+            <div class="subtitle">扫描文件: 1 个 | 代码行数: 61</div>
+        </header>
+
+        <div class="score-card">
+            <div class="score-value">1</div>
+            <div class="score-label">技术债务评分</div>
+            <div class="score-desc">
+                🟢 优秀 - 代码质量良好
+                (分数越低越好)
+            </div>
+        </div>
+
+        <div class="trend-section">
+            <div class="chart-container"><h4>债务评分趋势</h4><svg width="800" height="300" viewBox="0 0 800 300"><rect width="800" height="300" fill="#f9f9f9"/><line x1="50" y1="50" x2="50" y2="250" stroke="#ccc" stroke-width="1"/><line x1="50" y1="250" x2="750" y2="250" stroke="#ccc" stroke-width="1"/><line x1="50" y1="250.0" x2="750" y2="250.0" stroke="#eee" stroke-width="1"/><text x="40" y="250.0" text-anchor="end" dominant-baseline="middle" font-size="10">0</text><line x1="50" y1="210.0" x2="750" y2="210.0" stroke="#eee" stroke-width="1"/><text x="40" y="210.0" text-anchor="end" dominant-baseline="middle" font-size="10">20</text><line x1="50" y1="170.0" x2="750" y2="170.0" stroke="#eee" stroke-width="1"/><text x="40" y="170.0" text-anchor="end" dominant-baseline="middle" font-size="10">40</text><line x1="50" y1="130.0" x2="750" y2="130.0" stroke="#eee" stroke-width="1"/><text x="40" y="130.0" text-anchor="end" dominant-baseline="middle" font-size="10">60</text><line x1="50" y1="90.0" x2="750" y2="90.0" stroke="#eee" stroke-width="1"/><text x="40" y="90.0" text-anchor="end" dominant-baseline="middle" font-size="10">80</text><line x1="50" y1="50.0" x2="750" y2="50.0" stroke="#eee" stroke-width="1"/><text x="40" y="50.0" text-anchor="end" dominant-baseline="middle" font-size="10">100</text><circle cx="50.0" cy="228.0" r="5" fill="#FF6B6B"><title>2026-05-19T20:33:28.724511: 11分</title></circle><circle cx="400.0" cy="248.0" r="5" fill="#FF6B6B"><title>2026-05-19T20:35:32.606041: 1分</title></circle><circle cx="750.0" cy="248.0" r="5" fill="#FF6B6B"><title>2026-05-19T20:36:34.446740: 1分</title></circle><polyline points="50.0,228.0 400.0,248.0 750.0,248.0" fill="none" stroke="#FF6B6B" stroke-width="2"/><text x="400" y="290" text-anchor="middle" font-size="12">扫描次数</text><text x="15" y="150" text-anchor="middle" dominant-baseline="middle" font-size="12" transform="rotate(-90, 15, 150)">债务评分</text></svg></div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>📊 债务明细</h3>
+                <div class="chart-container"><h4>各项债务指标</h4><svg width="600" height="440" viewBox="0 0 600 440"><rect width="600" height="440" fill="#f9f9f9"/><text x="20" y="35" text-anchor="start" dominant-baseline="middle" font-size="12">TODO</text><rect x="170" y="20" width="0" height="30" fill="#4ECDC4" rx="3"><title>TODO: 0</title></rect><text x="175" y="35" text-anchor="start" dominant-baseline="middle" font-size="12">0</text><text x="20" y="75" text-anchor="start" dominant-baseline="middle" font-size="12">FIXME</text><rect x="170" y="60" width="0" height="30" fill="#45B7D1" rx="3"><title>FIXME: 0</title></rect><text x="175" y="75" text-anchor="start" dominant-baseline="middle" font-size="12">0</text><text x="20" y="115" text-anchor="start" dominant-baseline="middle" font-size="12">HACK</text><rect x="170" y="100" width="0" height="30" fill="#96CEB4" rx="3"><title>HACK: 0</title></rect><text x="175" y="115" text-anchor="start" dominant-baseline="middle" font-size="12">0</text><text x="20" y="155" text-anchor="start" dominant-baseline="middle" font-size="12">XXX</text><rect x="170" y="140" width="0" height="30" fill="#FFEAA7" rx="3"><title>XXX: 0</title></rect><text x="175" y="155" text-anchor="start" dominant-baseline="middle" font-size="12">0</text><text x="20" y="195" text-anchor="start" dominant-baseline="middle" font-size="12">高复杂度</text><rect x="170" y="180" width="0" height="30" fill="#DDA0DD" rx="3"><title>高复杂度: 0</title></rect><text x="175" y="195" text-anchor="start" dominant-baseline="middle" font-size="12">0</text><text x="20" y="235" text-anchor="start" dominant-baseline="middle" font-size="12">多参数</text><rect x="170" y="220" width="410.0" height="30" fill="#FF6B6B" rx="3"><title>多参数: 1</title></rect><text x="585.0" y="235" text-anchor="start" dominant-baseline="middle" font-size="12">1</text><text x="20" y="275" text-anchor="start" dominant-baseline="middle" font-size="12">长函数</text><rect x="170" y="260" width="410.0" height="30" fill="#98D8C8" rx="3"><title>长函数: 1</title></rect><text x="585.0" y="275" text-anchor="start" dominant-baseline="middle" font-size="12">1</text><text x="20" y="315" text-anchor="start" dominant-baseline="middle" font-size="12">多方法</text><rect x="170" y="300" width="0" height="30" fill="#F7DC6F" rx="3"><title>多方法: 0</title></rect><text x="175" y="315" text-anchor="start" dominant-baseline="middle" font-size="12">0</text><text x="20" y="355" text-anchor="start" dominant-baseline="middle" font-size="12">重复代码</text><rect x="170" y="340" width="0" height="30" fill="#BB8FCE" rx="3"><title>重复代码: 0</title></rect><text x="175" y="355" text-anchor="start" dominant-baseline="middle" font-size="12">0</text><text x="20" y="395" text-anchor="start" dominant-baseline="middle" font-size="12">全局变量</text><rect x="170" y="380" width="0" height="30" fill="#85C1E9" rx="3"><title>全局变量: 0</title></rect><text x="175" y="395" text-anchor="start" dominant-baseline="middle" font-size="12">0</text></svg></div>
+            </div>
+            <div class="card">
+                <h3>🥧 债务分布</h3>
+                <div class="chart-container"><h4>债务类型分布</h4><svg width="300" height="300" viewBox="0 0 300 300"><path d="M150,150 L150.0,50.0 A100,100 0 0,1 150.0,250.0 Z" fill="#FF6B6B" stroke="white" stroke-width="2"><title>多参数: 1</title></path><path d="M150,150 L150.0,250.0 A100,100 0 0,1 149.99999999999997,50.0 Z" fill="#4ECDC4" stroke="white" stroke-width="2"><title>长函数: 1</title></path><text x="150" y="150" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="bold">2</text></svg><div class="legend"><div class="legend-item"><span class="legend-color" style="background:#FF6B6B"></span>TODO: 0</div><div class="legend-item"><span class="legend-color" style="background:#4ECDC4"></span>FIXME: 0</div><div class="legend-item"><span class="legend-color" style="background:#45B7D1"></span>HACK: 0</div><div class="legend-item"><span class="legend-color" style="background:#96CEB4"></span>XXX: 0</div><div class="legend-item"><span class="legend-color" style="background:#FFEAA7"></span>高复杂度: 0</div><div class="legend-item"><span class="legend-color" style="background:#DDA0DD"></span>多参数: 1</div><div class="legend-item"><span class="legend-color" style="background:#98D8C8"></span>长函数: 1</div><div class="legend-item"><span class="legend-color" style="background:#F7DC6F"></span>多方法: 0</div><div class="legend-item"><span class="legend-color" style="background:#BB8FCE"></span>重复代码: 0</div><div class="legend-item"><span class="legend-color" style="background:#85C1E9"></span>全局变量: 0</div></div></div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>📈 统计摘要</h3>
+                <div class="stat-item"><span>TODO注释</span><span class="stat-value">0</span></div>
+                <div class="stat-item"><span>FIXME注释</span><span class="stat-value ">0</span></div>
+                <div class="stat-item"><span>HACK注释</span><span class="stat-value ">0</span></div>
+                <div class="stat-item"><span>XXX注释</span><span class="stat-value">0</span></div>
+                <div class="stat-item"><span>高复杂度函数</span><span class="stat-value ">0</span></div>
+                <div class="stat-item"><span>多参数函数</span><span class="stat-value high">1</span></div>
+                <div class="stat-item"><span>长函数</span><span class="stat-value high">1</span></div>
+                <div class="stat-item"><span>大类</span><span class="stat-value ">0</span></div>
+                <div class="stat-item"><span>重复代码块</span><span class="stat-value ">0</span></div>
+                <div class="stat-item"><span>全局变量</span><span class="stat-value">0</span></div>
+            </div>
+            <div class="card">
+                <h3>⚙️ 配置信息</h3>
+                <div class="stat-item"><span>最大参数数量</span><span class="stat-value">5</span></div>
+                <div class="stat-item"><span>最大函数行数</span><span class="stat-value">50</span></div>
+                <div class="stat-item"><span>最大类方法数</span><span class="stat-value">20</span></div>
+                <div class="stat-item"><span>最大圈复杂度</span><span class="stat-value">10</span></div>
+                <div class="stat-item"><span>最小重复行</span><span class="stat-value">10</span></div>
+            </div>
+        </div>
+
+        
+        
+        
+        
+        <div class="details"><h3>📏 长函数 (1)</h3><div class="detail-list"><div class="detail-item"><span class="file-path">./test_project/nested_complex_test.py</span>:<span class="line-num">3</span> 函数 <strong>outer_with_high_complexity</strong> 长度: <span class="stat-value high">59行</span></div></div></div>
+        <div class="details"><h3>📦 多参数函数 (1)</h3><div class="detail-list"><div class="detail-item"><span class="file-path">./test_project/nested_complex_test.py</span>:<span class="line-num">3</span> 函数 <strong>outer_with_high_complexity</strong> 参数: <span class="stat-value high">6个</span></div></div></div>
+        
+        
+        
+
+        <footer>
+            <p>技术债务量化工具 v1.0 | 基于Python标准库构建</p>
+        </footer>
+    </div>
+</body>
+</html>
